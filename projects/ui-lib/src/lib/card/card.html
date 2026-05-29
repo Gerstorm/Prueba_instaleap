@@ -1,0 +1,21 @@
+<div [class]="cardClasses()">
+
+  <div class="mb-4 cursor-pointer" (click)="onHeaderClick()">
+
+    <h2 class="text-xl font-bold text-portal">
+      {{ title() }}
+    </h2>
+
+    @if (subtitle()) {
+      <p class="text-slate-400 text-sm">
+        {{ subtitle() }}
+      </p>
+    }
+
+  </div>
+
+  <div>
+    <ng-content></ng-content>
+  </div>
+
+</div>

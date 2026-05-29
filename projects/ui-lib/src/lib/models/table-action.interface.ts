@@ -1,0 +1,1 @@
+// TableAction is exported from table.ts

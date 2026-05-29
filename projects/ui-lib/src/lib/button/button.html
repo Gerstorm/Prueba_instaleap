@@ -1,0 +1,16 @@
+<button
+  type="button"
+  [class]="buttonClasses()"
+  [disabled]="disabled() || loading()"
+  (click)="handleClick()"
+>
+  @if (loading()) {
+    <span
+      class="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"
+    ></span>
+  }
+
+  <span>
+    {{ label() }}
+  </span>
+</button>

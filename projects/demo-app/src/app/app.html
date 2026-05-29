@@ -1,0 +1,106 @@
+<div class="min-h-screen bg-space p-4 md:p-10">
+  <div class="max-w-7xl mx-auto w-full">
+
+    <ui-card
+      title="Rick & Morty Explorer"
+      subtitle="Angular Signals + Dynamic Data"
+      elevation="raised"
+    >
+
+      <div class="space-y-6">
+
+        <!-- ── Fila de selects ── -->
+        <div class="flex flex-col sm:flex-row gap-4">
+
+          <!-- Select de recurso -->
+          <div class="flex-1">
+            <ui-select
+              label="Resource"
+              placeholder="Choose resource"
+              [options]="resourceOptions"
+              [value]="selectedResource()"
+              (selectionChange)="onResourceChange($event)"
+            />
+          </div>
+
+          <!-- Select de filtro de status (solo para Characters) -->
+          @if (showStatusFilter()) {
+            <div class="flex-1">
+              <ui-select
+                label="Status filter"
+                placeholder="All statuses"
+                [options]="statusOptions"
+                [value]="selectedStatus()"
+                (selectionChange)="onStatusChange($event)"
+              />
+            </div>
+          }
+
+        </div>
+
+        <!-- ── Tabla ── -->
+        <ui-table
+          [columns]="tableColumns()"
+          [rows]="$any(data())"
+          [loading]="loading()"
+          [errorMessage]="error()"
+          emptyMessage="No records found in this dimension."
+          (actionTriggered)="onActionTriggered($event)"
+        />
+
+      </div>
+
+    </ui-card>
+
+  </div>
+</div>
+
+<!-- ── Modal de detalle ── -->
+@if (selectedItem()) {
+  <div
+    class="fixed inset-0 bg-black/70 flex items-center justify-center p-6 z-50"
+    (click)="closeModal()"
+  >
+
+    <div
+      class="bg-slate-900 border border-portal rounded-2xl p-4 md:p-8 max-w-2xl w-full shadow-2xl shadow-portal/20 max-h-[85vh] overflow-y-auto"
+      (click)="$event.stopPropagation()"
+    >
+
+      <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold text-portal">Details</h2>
+        <button
+          class="text-white hover:text-danger transition-all text-2xl"
+          (click)="closeModal()"
+        >✕</button>
+      </div>
+
+      <!-- Imagen (solo Characters) -->
+      @if (selectedItem()?.['image']) {
+        <div class="flex justify-center mb-6">
+          <img
+            [src]="selectedItem()!['image']"
+            alt="Character image"
+            class="w-40 h-40 rounded-2xl border-4 border-portal shadow-lg shadow-portal/20 object-cover"
+          />
+        </div>
+      }
+
+      <!-- Campos del recurso proyectados en ui-card vía ng-content -->
+      <ui-card title="Detail" elevation="flat">
+        <div class="space-y-4">
+          @for (item of selectedItem() | keyvalue; track item.key) {
+            @if (!hiddenKeys.includes(item.key)) {
+              <div class="bg-slate-800 rounded-xl p-4">
+                <p class="text-portal font-semibold capitalize mb-1">{{ item.key }}</p>
+                <p class="text-white text-sm break-words whitespace-pre-wrap">{{ item.value }}</p>
+              </div>
+            }
+          }
+        </div>
+      </ui-card>
+
+    </div>
+
+  </div>
+}

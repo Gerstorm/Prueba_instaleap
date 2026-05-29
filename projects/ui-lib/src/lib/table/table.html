@@ -1,0 +1,106 @@
+<div class="overflow-x-auto rounded-2xl border border-slate-700">
+
+  <!-- ── Estado: error ── -->
+  @if (errorMessage()) {
+
+    <div class="p-10 text-center space-y-2">
+      <p class="text-3xl">🛸</p>
+      <p class="text-danger font-semibold">Something went wrong</p>
+      <p class="text-slate-400 text-sm">{{ errorMessage() }}</p>
+    </div>
+
+  <!-- ── Estado: loading (skeleton rows) ── -->
+  } @else if (loading()) {
+
+    <table class="w-full bg-slate-900">
+      <thead class="bg-slate-800">
+        <tr>
+          @for (column of columns(); track column.header) {
+            <th class="text-left p-4 text-portal font-semibold">
+              {{ column.header }}
+            </th>
+          }
+          <!-- Columna de acciones -->
+          <th class="p-4 text-portal">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of skeletonRows; track $index) {
+          <tr class="border-t border-slate-700">
+            @for (column of columns(); track column.header) {
+              <td class="p-4">
+                <div class="h-4 bg-slate-700 rounded animate-pulse w-3/4"></div>
+              </td>
+            }
+            <td class="p-4">
+              <div class="flex gap-2">
+                <div class="h-8 w-16 bg-slate-700 rounded-xl animate-pulse"></div>
+                <div class="h-8 w-16 bg-slate-700 rounded-xl animate-pulse"></div>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+
+  <!-- ── Estado: vacío ── -->
+  } @else if (rows().length === 0) {
+
+    <div class="p-14 text-center space-y-3">
+      <p class="text-5xl">🌌</p>
+      <p class="text-white font-semibold text-lg">No portals found</p>
+      <p class="text-slate-400 text-sm">{{ emptyMessage() }}</p>
+    </div>
+
+  <!-- ── Estado: datos ── -->
+  } @else {
+
+    <table class="w-full bg-slate-900">
+
+      <thead class="bg-slate-800">
+        <tr>
+          @for (column of columns(); track column.header) {
+            <th class="text-left p-4 text-portal font-semibold">
+              {{ column.header }}
+            </th>
+          }
+          <th class="p-4 text-portal text-center">Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (item of rows(); track trackByIndex($index)) {
+          <tr class="border-t border-slate-700 hover:bg-slate-800 transition-all">
+
+            @for (column of columns(); track column.header) {
+              <td class="p-4 text-white break-words max-w-[250px]">
+                {{ item[column.key] ?? '—' }}
+              </td>
+            }
+
+            <td class="p-4">
+              <div class="flex gap-2 justify-center">
+                <ui-button
+                  label="View"
+                  variant="secondary"
+                  size="sm"
+                  (clicked)="onView(item)"
+                />
+                <ui-button
+                  label="Delete"
+                  variant="danger"
+                  size="sm"
+                  (clicked)="onDelete(item)"
+                />
+              </div>
+            </td>
+
+          </tr>
+        }
+      </tbody>
+
+    </table>
+
+  }
+
+</div>
